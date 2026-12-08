@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folio — générateur de portfolios</title>
+  <meta name="description" content="Crée ton portfolio en quelques minutes : remplis le formulaire, choisis un thème et télécharge un site prêt pour GitHub Pages.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="logo"><span>F</span>olio <small>générateur de portfolios</small></div>
+    <div class="actions">
+      <span id="saveState" class="save-state">Enregistré</span>
+      <button id="btnExample" class="btn ghost" type="button">Exemple</button>
+      <button id="btnClear" class="btn ghost" type="button">Tout effacer</button>
+      <label class="btn ghost">Importer<input id="fileJson" type="file" accept="application/json,.json" class="sr-only"></label>
+      <button id="btnJson" class="btn" type="button">Exporter le projet</button>
+      <button id="btnZip" class="btn primary" type="button">⬇ Télécharger le site</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside id="form" class="form" aria-label="Contenu du portfolio"></aside>
+
+    <section class="preview-pane" aria-label="Aperçu">
+      <div class="preview-bar">
+        <div class="seg">
+          <button type="button" data-device="desktop">🖥 Ordinateur</button>
+          <button type="button" data-device="mobile">📱 Mobile</button>
+        </div>
+        <button id="btnOpen" class="btn small ghost" type="button">Ouvrir dans un onglet ↗</button>
+      </div>
+      <div id="frameWrap" class="frame-wrap desktop">
+        <iframe id="preview" title="Aperçu du portfolio"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <button id="togglePreview" class="fab" type="button">👁 Aperçu</button>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/zip.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>
